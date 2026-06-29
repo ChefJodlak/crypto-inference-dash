@@ -167,9 +167,14 @@ create table organizations (
   created_at    timestamptz not null default now()
 );
 create table users (
-  id text primary key, email citext unique not null, name text,
+  id text primary key,                         -- 'user_...'
+  privy_user_id text unique not null,          -- Privy DID — the external identity / auth anchor
+  email citext unique, name text,              -- email optional: wallet-only login is supported
+  wallet_address text,                         -- primary embedded/linked wallet (lowercased)
   created_at timestamptz not null default now()
 );
+-- Credentials live in Privy (non-custodial embedded wallet or linked external wallet);
+-- we store no passwords. Map Privy user DID → this row on first authenticated request.
 create table memberships (
   org_id text not null references organizations(id),
   user_id text not null references users(id),

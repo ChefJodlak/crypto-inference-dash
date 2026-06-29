@@ -1,0 +1,25 @@
+# Local Postgres for the Obscura API.
+#   docker compose up -d
+#   DATABASE_URL=postgresql+asyncpg://obscura:obscura@localhost:5432/obscura
+# If port 5432 is already taken on your machine, change the host port below to
+# 5433 (and the port in DATABASE_URL to match).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: obscura-db
+    environment:
+      POSTGRES_USER: obscura
+      POSTGRES_PASSWORD: obscura
+      POSTGRES_DB: obscura
+    ports:
+      - "5432:5432"
+    volumes:
+      - obscura_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U obscura"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  obscura_pgdata:

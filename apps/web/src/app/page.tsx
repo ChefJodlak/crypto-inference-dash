@@ -56,11 +56,11 @@ export default function Home() {
         headingLine2="no KYC, paid in crypto"
         description="One marketplace for bare-metal, GPUs and serverless inference. Deploy in seconds, settle in USDC, BTC or ETH — no identity to hand over."
         primaryCtaLabel="Start deploying"
-        primaryCtaHref="#marketplace"
+        primaryCtaHref="/dashboard/marketplace"
         secondaryCtaLabel="Read the docs"
         secondaryCtaHref="#faq"
         signupLabel="Launch console"
-        signupHref="#"
+        signupHref="/dashboard"
         trustedEyebrow="No KYC · pay in crypto · deploy in seconds"
         trustedBrands={[]}
       />
@@ -87,7 +87,7 @@ export default function Home() {
           headingLine1="Deploy in a minute."
           headingHighlight="Tell us nothing."
           subtext="Fund a balance, grab an API key, and spin up your first server or GPU — anonymously, in crypto, right now."
-          primaryCTA={{ label: "Launch the console", href: "#" }}
+          primaryCTA={{ label: "Launch the console", href: "/dashboard" }}
           secondaryCTA={{ label: "Read the docs", href: "#faq" }}
         />
       </div>

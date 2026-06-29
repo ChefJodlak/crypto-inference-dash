@@ -41,7 +41,7 @@ stack-agnostic; the frontend doc assumes Next.js + shadcn/ui.
 | Background work | BullMQ on Redis | Catalog sync + provisioning pollers are long-running jobs, not request-scoped |
 | Database | PostgreSQL | Relational catalog + instances + billing; JSONB for raw provider payloads |
 | Cache / queue | Redis | Job queue, rate-limit buckets, catalog read cache, SSE pub/sub |
-| Auth | Better Auth | Sessions for dashboard, organizations/teams, API keys for programmatic access |
+| Auth | Privy (embedded wallets + auth) | Wallet-first / social login with non-custodial embedded wallets for the dashboard; platform API keys for programmatic access |
 | Frontend | Next.js (App Router) | Server components for listings, route handlers for BFF, streaming UI |
 | UI kit | shadcn/ui + Tailwind | Composable primitives, owns the design system |
 | Server state | TanStack Query | Caching, polling operations, optimistic updates |

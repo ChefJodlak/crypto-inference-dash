@@ -27,9 +27,12 @@ flowchart LR
 - **Client Components** own anything interactive/live: deploy wizard, operation progress,
   chat playground, metrics. They use **TanStack Query** for caching + polling and **SSE** for
   live operation/chat streams.
-- A thin **BFF layer** (Next route handlers) holds the session, attaches the API key/JWT,
-  and proxies SSE streams (chat, operation events) so secrets never reach the browser.
-- **Auth:** Better Auth (sessions + organizations). Org/project context lives in a layout
+- A thin **BFF layer** (Next route handlers) verifies the **Privy** auth token (JWKS), attaches
+  the platform API key/JWT, and proxies SSE streams (chat, operation events) so secrets never
+  reach the browser.
+- **Auth:** **Privy** (`@privy-io/react-auth`) — wallet-first login with optional email/social
+  + passkeys, and non-custodial embedded wallets. `PrivyProvider` wraps the app; `usePrivy()`
+  exposes `ready/authenticated/user/login/logout`. Org/project context lives in a layout
   provider; every query is scoped to the active project.
 
 ### State strategy
@@ -40,14 +43,15 @@ flowchart LR
 | Live operation progress, chat tokens | SSE → query cache updates |
 | Filter/sort/pagination | **URL search params** (shareable, server-rendered) |
 | Multi-step deploy wizard | Local Zustand store (ephemeral) |
-| Auth / active org / project | Better Auth session + React context |
+| Auth / active org / project | Privy (`usePrivy`) + React context |
 | Toasts, dialogs | shadcn `sonner` + local component state |
 
 ## 2. Routes
 
 ```
 app/
-├─ (auth)/login, /signup, /onboarding
+├─ login                         # Privy login (wallet-first / social), then → dashboard
+├─ (auth)/onboarding             # post-signup: create org, name workspace
 ├─ (dashboard)/
 │  ├─ layout.tsx                 # sidebar, org/project switcher, balance, command palette
 │  ├─ page.tsx                   # overview: spend, active servers, recent operations
@@ -206,7 +210,7 @@ Built from shadcn primitives (`Button`, `Card`, `Table`, `Dialog`, `Sheet`, `Tab
 
 ## 9. Build order (suggested)
 
-1. Auth + layout + project switcher (Better Auth).
+1. Auth + layout + project switcher (Privy: `PrivyProvider` + an `AuthGate` on the dashboard).
 2. Marketplace listings (Server Component + filters) against `/v1/offerings` — read-only,
    high value, validates the catalog.
 3. Servers list + deploy wizard + operation timeline (the first write path).

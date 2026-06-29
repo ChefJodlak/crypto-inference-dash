@@ -219,9 +219,16 @@ sequenceDiagram
 
 ## 6. Auth & tenancy
 
-- **Dashboard users** authenticate via Better Auth sessions. Everything is scoped to an
-  **Organization** (tenant); users join orgs via **Membership** with a role
+- **Dashboard users** authenticate via **Privy** (wallet-first, with optional email/social and
+  passkeys). Privy provisions a **non-custodial embedded wallet** (2-of-3 Shamir + TEE) for
+  users who don't bring one, which keeps the no-KYC ethos intact and means we never custody
+  keys. Privy is the **identity anchor**: its user DID maps to our `User` (`privy_user_id`),
+  who is then scoped to an **Organization** (tenant) via **Membership** with a role
   (`owner|admin|member|billing`). Projects subdivide an org for grouping + cost allocation.
+  Sessions are Privy auth tokens; the BFF/API verifies them server-side (Privy JWKS) and never
+  stores passwords. Funding uses a **deposit → credit balance** model (USDC into the org
+  balance), not per-request wallet pulls — so card on-ramps (which would trigger KYC) are not
+  required.
 - **Programmatic clients** use **platform API keys** (`Authorization: Bearer sk_live_…`),
   hashed at rest, scoped to a project, with optional read-only and IP allowlist (mirrors
   Latitude's own key model). Keys carry scopes (`compute:read`, `compute:write`,
